@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Hygiene audit
+        run: ./scripts/audit.sh
+
+      - name: Build (with mathlib cache)
+        uses: leanprover/lean-action@v1
+
+      - name: Axiom report (strict)
+        run: STRICT=1 ./scripts/check_axioms.sh

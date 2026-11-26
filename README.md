@@ -125,6 +125,13 @@ functions against uniform PPT, Yao's weak-to-strong amplification, Nisan–Wigde
 `Kt`. It has no bounded arithmetic, KPT or provability. This repository does not depend on it: it
 stays on the timed-kt toolchain (Lean / Mathlib v4.33.0). See [PRIOR_ART.md](PRIOR_ART.md).
 
+## Research notes
+
+[papers/](papers/) holds paper proofs on a related question: oracle constructions showing that
+"a uniformly secure one-way function exists ⇒ NEXP ⊄ P/poly" has no relativizing proof and none
+in several formalizations of algebrization, for stated ranges of security. They are separate from the Lean development above: not machine-checked,
+not peer reviewed, checked by automated review only. See [papers/README.md](papers/README.md).
+
 ## Build
 
 Lean `v4.33.0`, Mathlib `v4.33.0` (commit `db584cd6`).

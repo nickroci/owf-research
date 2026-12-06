@@ -5,7 +5,8 @@
 Draft of 5 December 2026.
 
 **Status.** Not peer reviewed. Checked by automated review only (two independent automated
-reviews). Not machine-checked. A read by an outside expert is needed before the result is
+reviews of the argument, and further automated reviews of this text; Section 9). Not
+machine-checked. A read by an outside expert is needed before the result is
 claimed.
 
 Citations marked [verify] were not confirmed at source.
@@ -109,9 +110,10 @@ problem; in the quotation of Hirahara's P/poly barrier in Section 2, A denotes I
 oracle. In our own text the Gap-MINKT oracle is Q, Impagliazzo's oracle is 𝒪 = F + A, and A is
 its censored NP part.
 
-Ren and Santhanam [RS] restate the question (their Question 1.4: "Is GapMINKT NP-hard under
-coNP/poly-Turing reductions?") and write: "We did not manage to prove non-hardness results under
-coNP/poly-Turing reductions, as mentioned in Question 1.4. We leave it as an open problem."
+Ren and Santhanam [RS] restate the question (their Question 1.4, [RS, p. 2]: "Is GapMINKT NP-hard
+under coNP/poly-Turing reductions?") and write [RS, p. 6]: "We did not manage to prove
+non-hardness results under coNP/poly-Turing reductions, as mentioned in Question 1.4. We leave it
+as an open problem."
 
 ### 1.2 Results
 
@@ -176,8 +178,8 @@ is the advice-robust form.
 
 **Classes.** NP^𝒪/poly is the class of languages decided by nondeterministic polynomial-time
 𝒪-machines with polynomial advice; machines read the advice tape sequentially. A
-nondeterministic 𝒪-circuit has ordinary inputs, nondeterministic inputs, Boolean gates and
-𝒪-gates; it accepts an input if some setting of the nondeterministic inputs makes it output 1.
+nondeterministic 𝒪-circuit has ordinary inputs, nondeterministic inputs, Boolean gates of fan-in at
+most 2, and 𝒪-gates; it accepts an input if some setting of the nondeterministic inputs makes it output 1.
 Its size counts gates, and we require every 𝒪-gate to have fan-in at most the size
 (Proposition 5.2(c) shows that some such bound is needed). For a class C, i.o.-C is the class of
 languages that agree with some member of C at infinitely many input lengths; L ∉ i.o.-C means
@@ -199,9 +201,10 @@ fails on them, and every length occurs. We therefore read his D_m as supported o
 size m, as his phrase "instance size m" indicates, which is the convention above. Theorem 1, Corollary 3 and
 Hirahara's stated consequence "If NP ⊄ coNP/poly, then DistNP ⊄ AvgP" are meant in this sense.
 The other standard way to avoid the degeneration, used by Levin and by Bogdanov and Trevisan,
-gives the heuristic (x, 1^m) and lets it run in time polynomial in m; for samplers with
-|x| ≤ poly(m), Lemma 3.3 holds in that convention too, with T := max(m, time_S(m)⁴,
-time_M(|x|)) and the same proof, so Theorem 1, item 1, and Corollary 3 hold there as well. We
+gives the heuristic (x, 1^m) and lets it run in time polynomial in m; Lemma 3.3 holds in that convention
+too: on input (x, 1^m), B outputs "?" if |x| > time_S(m) (which never happens on S(1^m)), and
+otherwise uses T(m) := max(m, time_S(m)⁴, max_{k ≤ time_S(m)} time_M(k)), a fixed polynomial in
+m that does not depend on x or 𝒪; the proof is then unchanged, so Theorem 1, item 1, and Corollary 3 hold there as well. We
 refer to both as *the sampler conventions of this section*. Corollary 2 needs only D_u, which we
 bring under the fixed-length convention in Section 6.1.
 
@@ -218,7 +221,7 @@ existentially after the hypothesis, and τ depends on the running time of the as
 Three readings are possible.
 - *(R-loc)* Relative to an oracle 𝒪, take σ_𝒪, τ_𝒪 as given by Theorem I.1 relativized to 𝒪.
   Hirahara reads his P/poly barrier this way: "it follows from a relativized version of Theorem
-  I.1 that Gap_{σ,τ}MINKT^A is not NP^A-hard under P^A/poly-Turing reductions".
+  I.1 that Gap_{σ,τ}MINKT^A is not NP^A-hard under P^A/poly-Turing reductions" [Hir18, p. 250].
 - *(R-all)* Every σ of the form s + O((log n)√s + (log n)²) and every polynomial τ with
   τ(n, t) ≥ t. This is the wording of Open Question 2.1 ("arbitrary parameters"), and it is the
   reading under which the conjecture yields "NP ⊄ coNP/poly ⇒ DistNP ⊄ AvgP", since that
@@ -287,8 +290,8 @@ Lemma 13] uses ("the remaining unset queries of F_n form a random 1-1 function f
 N_{n,max_n} into a set of size N_{n,max_n} + Δ_n"). Proposition 3.2 below shows that Theorem 1,
 item 2, depends on this choice.
 
-**The censored NP oracle A [Imp, §4–§5].** Write i(T) := ⌊½ log log T⌋. On input (M, x, 1^{T⁴}),
-where M describes a nondeterministic oracle machine:
+**The censored NP oracle A [Imp, §4–§5].** Write i(T) := ⌊½ log log T⌋ for T ≥ 2. On input
+(M, x, 1^{T⁴}) with T ≥ 2, where M describes a nondeterministic oracle machine:
 1. Let i := i(T). For each accepting computation path of length T of M^{F'+A}(x), where each
    F'_{n'} ranges over the one-to-one maps D_{n',0} → R_{n',0}, write the term consisting of the
    variables x_{a, F'(a)} for the points a at which the path queries F' (a query to any bit of
@@ -298,8 +301,10 @@ where M describes a nondeterministic oracle machine:
    otherwise return "?".
 
 The simulated queries of M to A are answered by A itself. They have length below T, hence time
-parameter at most T^{1/4}, so the recursion is well founded. Inputs not of this form are answered
-0.
+parameter at most T^{1/4}, so the recursion is well founded. Inputs not of this form, including
+those with T < 2, are answered 0. So for 2 ≤ T < 16 a path of length T makes no valid A-query
+(a valid query has length at least 2⁴ = 16), and for T ≥ 16 every valid nested query has
+2 ≤ T' ≤ T^{1/4}, hence i(T') ≤ i(T) − 1.
 
 **The oracle as a language.** 𝒪 = F + A answers bit queries: (0, a, j) ↦ bit j of F_n(a) for
 a ∈ {0,1}^n, and (1, q, k) ↦ bit k of a two-bit code of A(q) ∈ {0, 1, ?}. Machines, 𝒪-gates and
@@ -361,8 +366,9 @@ by the restrictions ρ_{n',j} with j ≤ i − 2. Condition on all of these. The
 tree making at most T^{1/4} queries to F. A query to F_{n'} at a point outside D_{n',i−1} is
 answered by ρ_{n',i−1}. If i − 1 > max_{n'}, then ρ_{n',i−1} = F_{n'} answers every query. If
 i − 1 ≤ max_{n'}, then n' ≥ 2^{8(i−1)} ≥ log⁴T/2^{16}, and, given the conditioning, D_{n',i−1} is a
-uniform N_{n',i−1}-subset of D_{n',i−2}; so each new query point lies in D_{n',i−1} with
-probability at most 2N_{n',i−1}/N_{n',i−2} ≤ 2^{2 − 7n'/8^{i−1}}. Since 8^{i−1} ≤ (log T)^{3/2}/8,
+uniform N_{n',i−1}-subset of D_{n',i−2}, independent of the values of F_{n'} on D_{n',i−2}
+(the chain is independent of F), so the F-answers that S sees do not bias it; each new query
+point lies in D_{n',i−1} with probability at most 2N_{n',i−1}/N_{n',i−2} ≤ 2^{2 − 7n'/8^{i−1}}. Since 8^{i−1} ≤ (log T)^{3/2}/8,
 this is at most 2^{2 − 56n'/(log T)^{3/2}} = 2^{−Ω(log^{5/2} T)}. By a union bound over the at most
 T^{1/4} queries on the path, with probability 1 − T^{−ω(1)} the instance x = S^𝒪(r) is determined
 by the restrictions ρ_{n',j} with j ≤ i − 1.
@@ -555,12 +561,14 @@ still summable.
 - (b) *Time.* Let T := 2^{4n^{1/4}}. Then i(T) = ⌊1 + (1/8) log n⌋ = max_n + 1, so ρ_{n,i(T)} =
   F_n. Let M_∃ be the machine that guesses a ∈ {0,1}^n, queries F_n(a) and accepts iff the
   answer is y. Its DNF involves only the variables of the length-n family, which ρ_{n,i(T)} sets
-  completely, so A answers (M_∃, y, 1^{T⁴}) truthfully. Hence L_hole ∈ DTIME^𝒪[2^{O(m^{1/4})}]
+  completely, so A answers (M_∃, y, 1^{T⁴}) truthfully. Checking y ∈ R_{n,0} and negating that
+  answer decides L_hole. Hence L_hole ∈ DTIME^𝒪[2^{O(m^{1/4})}]
   with no advice (the query has length about 2^{16n^{1/4}}). The cut-off 2^{n^{1/4}} in the
   definition of locality, and the time bound in item 2, are therefore tight up to the constant
   in the exponent.
-- (c) *Fan-in.* With unbounded 𝒪-gate fan-in, one gate holding the query of (b) decides
-  L_hole, so the circuit statement needs a fan-in bound (fan-in at most the size, or any bound
+- (c) *Fan-in.* With unbounded 𝒪-gate fan-in, one 𝒪-gate holding the query of (b), together
+  with O(n) Boolean gates for the check y ∈ R_{n,0} and for decoding the answer, decides L_hole,
+  so the circuit statement needs a fan-in bound (fan-in at most the size, or any bound
   well below 2^{16n^{1/4}}).
 
 **Consistency checks.**
@@ -584,20 +592,21 @@ for every σ ≥ σ_𝒪 and every polynomial τ ≥ τ_𝒪 (pointwise) there i
 that solves Gap_{σ,τ}MINKT^𝒪 and satisfies NP^𝒪 ⊄ coNP^{𝒪⊕Q}/poly.
 
 *Proof.*
-1. *The hypothesis of Theorem I.1 at 𝒪.* Let r(n) := n − 1, which satisfies
-   n − c√n log n ≤ r(n) < n. The language MINKT[r]^𝒪 := {(x, 1^t) : K^{t,𝒪}(x) < r(|x|)} is in
+1. *The hypothesis of Theorem I.1 at 𝒪.* Let r(n) := max(0, n − 1), which satisfies
+   n − c√n log n ≤ r(n) < n for all n ≥ 1. The language MINKT[r]^𝒪 := {(x, 1^t) : K^{t,𝒪}(x) < r(|x|)} is in
    NP^𝒪. Write k for the instance size of D_u (Hirahara's m) and encode the instance (x, 1^t),
    with t ∈ {1, …, k} and |x| = k − t, as the string 1^t 0 x, of length exactly k + 1; the
    encoding determines k, t and x and is computable both ways in polynomial time. Let S_u be the
    sampler that on 2k² random bits chooses t ∈ {1, …, k} by rejection sampling (t := 1 if every
-   trial fails) and x ∈ {0,1}^{k−t} uniformly; it follows the convention of Section 2 with
-   n = k + 1, and its output distribution is within statistical distance 2^{−k} of D_u. Lemma 3.3,
-   applied to an NP^𝒪 machine for MINKT[r]^𝒪 and to S_u, gives with probability 1 a
-   deterministic errorless heuristic B whose probability of "?" on S_u is k^{−ω(1)}, hence at most
-   k^{−ω(1)} + 2^{−k} ≤ 1/(6k) on D_u for all large k. Answering the finitely many smaller sizes
-   from a table, (MINKT[r]^𝒪, D_u) ∈ Avg_{1/6m}P^𝒪 in Hirahara's sense. (Remark: Hirahara's
-   step 1 ⇒ 2 reads AvgP ⊆ Avg_{1/6m}P, which is why AvgP is the intersection over c; the route
-   above goes to 2 directly.)
+   trial fails) and x ∈ {0,1}^{k−t} uniformly, and outputs the string 0 at n = 1; it follows the
+   convention of Section 2 with n = k + 1, and its output distribution is within statistical
+   distance 2^{−k} of D_u. The encoded language {1^t 0 x : t ≥ 1, (x, 1^t) ∈ MINKT[r]^𝒪} is in
+   NP^𝒪, so item 1, with AvgP = ⋂_c Avg_{n^{−c}}P taken at c = 2, gives a deterministic errorless
+   heuristic B whose probability of "?" on S_u is at most (k + 1)^{−2}, hence at most
+   (k + 1)^{−2} + 2^{−k} ≤ 1/(6k) on D_u for all k ≥ 7. Answering the sizes k ≤ 6 from a table,
+   (MINKT[r]^𝒪, D_u) ∈ Avg_{1/6m}P^𝒪 in Hirahara's sense. No probability-1 event beyond items 1
+   and 2 is used. (Remark: Hirahara's step 1 ⇒ 2 reads AvgP ⊆ Avg_{1/6m}P, which is why AvgP is
+   the intersection over c; the route above goes to 2 directly.)
 2. *Easiness.* Theorem I.1 and Corollary I.2 (2 ⇒ 3 ⇒ 4), relativized, give
    Gap_{σ_𝒪,τ_𝒪}MINKT^𝒪 ∈ Promise-ZPP^𝒪. By monotonicity (Section 2), the same algorithm solves
    Gap_{σ,τ}MINKT^𝒪 for all σ ≥ σ_𝒪 and τ ≥ τ_𝒪.
@@ -609,7 +618,7 @@ that solves Gap_{σ,τ}MINKT^𝒪 and satisfies NP^𝒪 ⊄ coNP^{𝒪⊕Q}/poly
    YES ∪ NO, so Q solves it, and Q ∈ P^𝒪/poly.
 4. *Collapse.* Suppose NP^𝒪 ⊆ coNP^{𝒪⊕Q}/poly, via a co-nondeterministic reduction running in
    time n^c with advice α_n. Replace each Q-query, of length ℓ ≤ n^c, by the P^𝒪/poly
-   computation with its advice β_ℓ. The combined advice α_n β_1 … β_{n^c} has polynomial length,
+   computation with its advice β_ℓ. The combined advice α_n β_0 β_1 … β_{n^c} has polynomial length,
    so NP^𝒪 ⊆ coNP^𝒪/poly, and by complementation coNP^𝒪 ⊆ NP^𝒪/poly. This contradicts item 2.
    ∎
 
@@ -679,7 +688,7 @@ A concrete form of the question uses the mild-gap problem of Goldberg, Hu, Lu, L
 [GHLLO] (a preprint, not peer reviewed). For an oracle W and γ(n) = n^d, Mild-Gap_γ-MINKT^W has YES
 instances (x, 1^s, 1^t) with K^{t,W}(x) ≤ s and NO instances with K^{t+γ(|x|),W}(x) ≥
 s + log γ(t) [GHLLO, Definition 2.7]. Is Mild-Gap_γ-MINKT^𝒪, with deterministic K^t and no further
-oracle, in Promise-BPP^𝒪 for some d? If so, Adleman's argument and item 2 refute, relative to 𝒪,
+oracle, in Promise-BPP^𝒪 (written prBPP^𝒪 below) for some d? If so, Adleman's argument and item 2 refute, relative to 𝒪,
 NP-hardness of that problem under coNP/poly-Turing reductions, by the steps of Corollary 2.
 [GHLLO] also treat deterministic K^t with a SAT oracle: Mild-Gap-MINKT^{SAT} ∈ BPP implies
 NP ⊆ BPP [GHLLO, Lemma 4.4, stated without an oracle]. For the probabilistic analogue with a PH
@@ -709,9 +718,11 @@ each block is a one-change world for [RS, Lemma 6.2]. The missing step is a GapM
 family that is uninformative about every block at once.
 
 **A smaller gap via pseudorandom generators (open idea).** Hirahara [Hir20, Theorem 1.4] shows,
-for every oracle W, that DistNP^W ⊆ AvgP implies Gap(K^W vs K) ∈ P; with W = ∅ this gives easiness
-in Heuristica for a gap problem whose NO instances satisfy K^{τ(|x|,t)}(x) > s + log τ(|x|,t), for
-a polynomial τ. Its proof removes randomness with the pseudorandom generator of [BFP05],
+for every oracle W, that DistNP^W ⊆ AvgP implies Gap(K^W vs K) ∈ P. Here, for a polynomial τ,
+Gap_τ(K^W vs K) has YES instances (x, 1^s, 1^t) with K^{t,W}(x) ≤ s and NO instances with
+K^{τ(|x|,t)}(x) > s + log τ(|x|,t) [Hir20, Definition 1.3], and Gap(K^W vs K) ∈ P means
+Gap_τ(K^W vs K) ∈ P for some polynomial τ. With W = ∅ this gives easiness in Heuristica for a
+gap problem with a logarithmic additive gap. Its proof removes randomness with the pseudorandom generator of [BFP05],
 constructed under DistNP ⊆ AvgP by a non-relativizing (PCP-based) proof [Hir21], [HN]. If that step
 could be replaced relative to 𝒪 by a pseudorandom generator built from an exponential circuit
 lower bound for E^𝒪 by a relativizing construction [IW], the argument of Corollary 2 might extend
@@ -783,9 +794,11 @@ read only through secondary accounts and bibliographic data.
 
 The status at the top applies. Two independent automated reviews re-derived Lemma 4.1, Theorem
 1, Corollaries 2 and 3 and the sharpness statements, re-read the quoted passages at source, and
-found no failing step. A further automated review of an earlier draft of this text found no
-failing step and corrected definitions (the class AvgP and the sampler convention), descriptions
-of prior work, and the sharpness statement for advice; these corrections are incorporated. The
+found no failing step. Further automated reviews of earlier drafts of this text, by reviewers
+built differently from each other, found no failing step and corrected definitions (the class
+AvgP, the sampler conventions, the validity of A-queries), descriptions of prior work, the step
+of Corollary 2 that establishes Hirahara's hypothesis, and the sharpness statement for advice;
+these corrections are incorporated. The
 present text has not itself been reviewed.
 
 **Limitations.**

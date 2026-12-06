@@ -35,8 +35,8 @@ Two consequences follow. (i) Combined with Hirahara's theorem, which he states r
 conjecture is false relative to this oracle for all parameters at least as large as those his
 theorem yields there; this includes the wording "arbitrary parameters" of the ECCC revision of his
 paper. (ii) Independently of Hirahara's theorem, "NP ⊄ coNP/poly ⇒ DistNP ⊄ AvgP", the
-consequence of the conjecture that Hirahara states, has no relativizing proof (for fixed-length
-samplers, Section 2); the same holds for
+consequence of the conjecture that Hirahara states, has no relativizing proof (for the sampler
+conventions of Section 2); the same holds for
 every hypothesis H that holds at the oracle, in particular every H implied by a relativizing
 argument from coNP ⊄ i.o.-NTIME[2^{n^{1/4}/2}]/2^{n^c} for some c < 1/8.
 
@@ -140,7 +140,8 @@ reading Hirahara uses for his own P/poly barrier, and Open Question 2.1 as worde
 parameters") fails relative to 𝒪. Neither has a relativizing proof.
 
 **Corollary 3.** For every hypothesis H that holds relative to 𝒪, the implication
-"H ⇒ DistNP ⊄ AvgP" (for fixed-length samplers, Section 2) is false relative to 𝒪 and has no relativizing proof. This applies to
+"H ⇒ DistNP ⊄ AvgP" (for the sampler conventions of Section 2) is false relative to 𝒪 and has no relativizing
+proof. This applies to
 H = "NP ⊄ coNP/poly", the hypothesis of Hirahara's stated consequence, and to every H implied by
 a relativizing argument from X_c := "coNP ⊄ i.o.-NTIME[2^{n^{1/4}/2}]/2^{n^c}" for some
 c < 1/8. Corollary 3 does not use [Hir18].
@@ -196,8 +197,13 @@ for a sampler whose D_m is uniform on strings of length ⌊log m⌋, each such s
 probability at least 1/m > m^{−2}, so a heuristic with failure probability at most m^{−2} never
 fails on them, and every length occurs. We therefore read his D_m as supported on instances of
 size m, as his phrase "instance size m" indicates, which is the convention above. Theorem 1, Corollary 3 and
-Hirahara's stated consequence "If NP ⊄ coNP/poly, then DistNP ⊄ AvgP" are meant in this sense;
-Corollary 2 needs only D_u, which we bring under this convention in Section 6.1.
+Hirahara's stated consequence "If NP ⊄ coNP/poly, then DistNP ⊄ AvgP" are meant in this sense.
+The other standard way to avoid the degeneration, used by Levin and by Bogdanov and Trevisan,
+gives the heuristic (x, 1^m) and lets it run in time polynomial in m; for samplers with
+|x| ≤ poly(m), Lemma 3.3 holds in that convention too, with T := max(m, time_S(m)⁴,
+time_M(|x|)) and the same proof, so Theorem 1, item 1, and Corollary 3 hold there as well. We
+refer to both as *the sampler conventions of this section*. Corollary 2 needs only D_u, which we
+bring under the fixed-length convention in Section 6.1.
 
 **Time-bounded Kolmogorov complexity relative to an oracle.** K^{t,𝒪}(x) is defined with a
 universal machine that has access to 𝒪 as a language (Section 3 fixes the encoding);
@@ -629,8 +635,8 @@ Gap_{σ,τ}MINKT", an AM analogue of the conjecture, also fails relative to 𝒪
 ### 6.2 Hirahara's stated consequence
 
 **Corollary 3 (restated).** Let H be a statement about complexity classes that holds relative to
-𝒪. Then the implication "H ⇒ DistNP ⊄ AvgP", with DistNP and AvgP for fixed-length samplers
-(Section 2), is false relative to 𝒪, since DistNP^𝒪 ⊆ AvgP^𝒪,
+𝒪. Then the implication "H ⇒ DistNP ⊄ AvgP", with DistNP and AvgP in the sampler conventions
+of Section 2, is false relative to 𝒪, since DistNP^𝒪 ⊆ AvgP^𝒪,
 and therefore has no relativizing proof.
 
 For c < 1/8 let X_c := "coNP ⊄ i.o.-NTIME[2^{n^{1/4}/2}]/2^{n^c}". By Theorem 1, every X_c holds

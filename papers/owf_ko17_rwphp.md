@@ -4,15 +4,21 @@
 
 Draft of 12 December 2026.
 
-**Status.** Not peer reviewed. Checked by automated review only (two independent automated reviews of
-the argument; one step, the seeded form of Krajíček and Oliveira's Lemma 3.2, was checked against the
-source afterwards; Section 7). Not machine-checked. A read by an outside expert is needed before the
-result is claimed. The result is conditional: it assumes that infinitely-often one-way functions exist.
-It does not settle the unconditional statement, and it does not address APC₁ itself.
+**Status.** Not peer reviewed. Checked by automated review only: two independent automated reviews of
+the argument; the seeded form of Krajíček and Oliveira's Lemma 3.2 checked against the source
+afterwards; and one further independent automated review of this text, which re-derived the proof and
+checked the citations at source (verdict: pass with minor revisions, all applied; Section 7). Not
+machine-checked. A read by an outside expert is needed before the result is claimed. The result is
+conditional: it assumes that infinitely-often one-way functions exist. It does not settle the
+unconditional statement, and it does not address APC₁ itself.
 
-**Novelty.** We found no earlier statement of Theorem 1. Its method is not new: every ingredient is in
-Carmosino, Kabanets, Kolokolova and Oliveira [CKKO21] (Section 5), and the prior-art risk for the method
-is high. We describe Theorem 1 as a new statement proved with known technique.
+**Novelty and reach.** We found no earlier statement of Theorem 1. Its method is not new: every
+ingredient is in Carmosino, Kabanets, Kolokolova and Oliveira [CKKO21] (Section 5), and the prior-art
+risk for the method is high. We describe Theorem 1 as a new statement proved with known technique. Its
+reach is a gain in precision only: it is a conditional statement for a subtheory of APC₁, and it does
+not resolve Krajíček and Oliveira's problem for APC₁, [CKKO21, Open Problem 6], or the unconditional
+statement for PV + rWPHP(PV). Under a standard hardness hypothesis on E the conclusion of Theorem 1 also
+follows from known results (Section 1.4).
 
 Citations marked [verify] were not confirmed at source.
 
@@ -36,6 +42,9 @@ every Skolem query correctly at infinitely many lengths, and one such length suf
 fixing a short seed of a pseudorandom generator and absorbing it as advice, the seed placed inside the
 direct-connection language, and the randomized witnessing of weak pigeonhole Skolem functions are all in
 [CKKO21]. Theorem 1 is their plan run with a pseudorandom generator built from a one-way function.
+Under the hypothesis that E has a language that requires circuits of size 2^{εn} at almost all lengths,
+the conclusion already follows from Impagliazzo–Wigderson derandomization and [KO17]; Theorem 1 replaces
+that hypothesis by an infinitely-often one-way function.
 
 ## 1. Introduction
 
@@ -105,7 +114,9 @@ by the Santhanam–Williams step. At the end, a single uniform distinguisher, bu
 shows that at infinitely many lengths n some seed vector answers every instance correctly. Such a pair
 (n, s) gives a model of T′ in which the KPT disjunction fails, a contradiction. One good length suffices,
 because Krajíček and Oliveira's counterexamples are correct at every large length. That is why a generator
-that is secure only infinitely often is enough.
+that is secure only infinitely often is enough. Absorbing an infinitely-often generator into an
+almost-everywhere lower bound in this way is also done in [CKKO21, proof of Theorem 3.18, Case 2, p. 30]
+(Section 5).
 
 The one point that needs care is the order of the seeds. A later instance may depend on earlier answers,
 hence on earlier seeds; an instance that could read its own seed could defeat its own answer. The seed
@@ -117,13 +128,28 @@ earlier blocks (Lemma 3.2). The distinguisher is then a conditional sequential h
 - It is conditional. The unconditional statement is open (Section 6).
 - It is about PV + rWPHP(PV), not APC₁. Dual pigeonhole solutions cannot be checked in polynomial time,
   and the distinguisher of Section 3.6 needs such a check (Section 6).
-- If P ⊄ SIZE[n^k] for every k, the conclusion of Theorem 1 holds by soundness, since T is true in ℕ.
-  So Theorem 1 has content only in a world where P ⊆ SIZE[n^k] for some k and an io-one-way function
-  exists. We do not know whether these two statements are consistent with each other; neither is known
-  to imply the negation of the other.
-- If rWPHP(PV) has a polynomial-time solver, its correctness is a true universal sentence, so
-  PV + True₀ proves rWPHP(PV), and the conclusion follows from [KO17, Theorem 2.1] with its §2 remark,
-  with no hypothesis on one-way functions. Theorem 1 is of interest when no such solver is known.
+- *Soundness route.* For a given k, if P ⊄ SIZE[n^k] for that k, the conclusion of Theorem 1 for that k
+  holds by soundness, since T is true in ℕ.
+- *Solver route.* If every axiom rWPHP(E, G) has a polynomial-time solver (a polynomial-time S with
+  S(u, p) a solution of the instance (E, G, |u|, p) for all u, p), the correctness of each solver is a
+  true universal sentence, so PV + True₀ proves rWPHP(PV), and the conclusion follows from
+  [KO17, Theorem 2.1] with its §2 remark, with no hypothesis on one-way functions.
+- *Hardness route.* Such solvers exist if E ⊄ io-SIZE[2^{εn}] for some ε > 0, that is, if some language
+  in E requires circuits of size 2^{εn} at almost all input lengths. Then the Impagliazzo–Wigderson
+  generator [IW97] has seed length O(log m) and fools circuits of size m at all large m. For a pair
+  (E, G), the solutions of the instance (E, G, ℓ, p) are the accepted inputs of a circuit of size
+  poly(ℓ + |p|) that accepts at least half of {0,1}^ℓ (Section 2.2). So "enumerate the seeds and output
+  the ℓ-bit prefix of the first generator output that is a solution" is correct whenever ℓ + |p| is
+  large; the finitely many pairs (ℓ, p) with ℓ + |p| small are handled by a table. This gives the
+  conclusion of Theorem 1 from a non-cryptographic hypothesis. (This route is an argument of this
+  paper, assembled from [IW97] and [KO17]; it has not been reviewed independently.)
+- *What Theorem 1 adds.* Relative to these routes, Theorem 1 says something new for a given k only in
+  a world where P ⊆ SIZE[n^k], some axiom of rWPHP(PV) has no polynomial-time solver (which, by the
+  hardness route, forces E ⊆ io-SIZE[2^{εn}] for every ε > 0), and an io-one-way function exists.
+  Whether such a world is consistent with what is known is open; we do not claim it either way.
+  Theorem 1 needs only one good length, so its hypothesis is infinitely-often, whereas the hardness
+  route needs hardness at almost all lengths. We know of no implication between the two hypotheses in
+  either direction.
 
 ## 2. Preliminaries
 
@@ -159,21 +185,43 @@ Two facts are used.
   x satisfy G(E′(x, p), p) = x, so E′(·, p) is injective on them; it maps into {0,1}^{ℓ−1}, so there are
   at most 2^{ℓ−1} of them.
 
-*Other formulations.* rWPHP is due to Jeřábek [Jeř07], where it is formulated with other stretch
-parameters and the parameter forms are shown to be equivalent over PV₁ [Jeř07, Theorem 3.1(iii)]
-[verify]. A circuit form ("for circuits C : {0,1}^n → {0,1}^{m(n)}, D : {0,1}^{m(n)} → {0,1}^n, if
-m(n) < n, then there exists x with D(C(x)) ≠ x") is stated in [CLOW26, Definition 6.1] (preprint). The
+*Other formulations.* rWPHP is due to Jeřábek [Jeř07, p. 4], who writes
+rPHP^a_b(f, g) :⇔ ∃v < b (g(v) ≥ a ∨ f(g(v)) ≠ v) for numbers a < b, quantifies over circuits, and
+shows that the stretch parameters are equivalent over PV₁ [Jeř07, Theorem 3.1(iii), p. 6;
+Corollary 3.2, p. 7]. Our axiom at length ℓ is, up to coding strings of length ℓ as numbers below 2^ℓ,
+the instance rPHP^{2^{ℓ−1}}_{2^ℓ}(G, E′); the truncation in E′ only removes the disjunct "g(v) ≥ a",
+which is equivalent instance by instance. Corollary 3.2 covers this power-of-two parametrization
+(here π(u) = 2^{|u|−1} and Π = 2π, which meet its conditions), so PV + rWPHP(PV) axiomatizes the same
+theory as Jeřábek's PV₁ + rWPHP(PV), up to this coding (the universal first-order PV of Section 2.1
+corresponds to the theory written PV₁ there). A circuit form ("for circuits C : {0,1}^n → {0,1}^{m(n)},
+D : {0,1}^{m(n)} → {0,1}^n, if m(n) < n, then there exists x with D(C(x)) ≠ x") is stated in [CLOW26, Definition 6.1] (preprint). The
 proof below uses only checkability, density, and the fact that each axiom is ∀∃ with an open matrix. It
 applies unchanged to any formulation with these properties: for the circuit form, Skolemize with a
 validity check, as noted in Section 3.2.
 
-*Relation to APC₁.* APC₁ is PV₁ together with the dual weak pigeonhole principle dWPHP(PV) [Jeř04;
-Jeř07]. A retraction pair (E′, G) on ℓ-bit strings would make G(·, p) a surjection from {0,1}^{ℓ−1} onto
-{0,1}^ℓ, which dWPHP(G) forbids. So every instance of rWPHP(PV) follows from an instance of dWPHP(PV),
-up to the equivalence of stretch parameters over PV₁ [Jeř07] [verify]. Hence PV + rWPHP(PV) ⊆ APC₁.
-[CLOW26] (preprint) cites Jeřábek for the stronger fact that APC₁ is ∀Σ^b_1-conservative over
-PV₁ + rWPHP(PV) [verify]. UP_{k,c}(h) is not a ∀Σ^b_1 sentence, so this conservativity does not transfer
-Theorem 1 to APC₁.
+*Relation to APC₁.* APC₁ is PV₁ together with the dual weak pigeonhole principle dWPHP(PV). We take
+dWPHP(PV) with Jeřábek's stretch a → a², that is ∀a > 1 ∃v < a² ∀u < a f(u) ≠ v for every PV function f
+[Jeř04, definition of dWPHP(PV), p. 2 of the author's preprint]; the argument below works equally for
+the other usual stretches (2a, a#a). The route is:
+1. In PV₁, dPHP^a_{a²}(f) implies rPHP^a_{a²}(f, g) for every g, by open reasoning: if
+   f(g(v)) = v and g(v) < a for all v < a², then f maps a onto a².
+2. So PV₁ + dWPHP(PV) proves ∀a ∃b rPHP^a_b(PV), which is form (α) of [Jeř07, Theorem 3.1(iii)], and
+   over PV₁ this is equivalent to form (β), ∀a > 0 rPHP^a_{2a}(PV), and to our power-of-two form
+   [Jeř07, Corollary 3.2].
+
+Hence PV + rWPHP(PV) ⊆ APC₁. (One cannot route this through the equivalence of dWPHP stretch
+parameters: that equivalence, [Jeř07, Theorem 3.1(i)], is proved over S¹₂, and Jeřábek shows after
+Corollary 3.2 that PV₁ does not prove it in relativized form.) The containment also holds for the
+two-sorted theory VAPC₁ of [CKKO21], whose dWPHP uses the smaller stretch N → N + N/n [CKKO21,
+Remark 4.6, p. 41]: a surjection onto N² would give, by truncation, one onto N + N/n, so their principle
+implies the a → a² form. Over VPV₁ their stretch is not known to be equivalent to the others (same
+remark). "Subtheory of APC₁" in this paper refers to Jeřábek's APC₁; containment in VAPC₁ is under the
+usual translation between the one-sorted and two-sorted settings.
+
+A stronger fact is [Jeř07, Theorem 2.4, p. 5] (credited there to Thapen and to [Jeř04]): the
+∀Σ^b_1 consequences of S¹₂ + sWPHP(PV) are axiomatized by PV₁ + rWPHP(PV). Since
+PV₁ + rWPHP(PV) ⊆ APC₁ ⊆ S¹₂ + sWPHP(PV), APC₁ is ∀Σ^b_1-conservative over PV₁ + rWPHP(PV).
+UP_{k,c}(h) is not a ∀Σ^b_1 sentence, so this conservativity does not transfer Theorem 1 to APC₁.
 
 ### 2.3 KPT witnessing and Herbrand's theorem
 
@@ -261,6 +309,18 @@ preserves io-security.
 We did not find Lemma 2.8 stated in exactly this form; the io forms of Yao's and HILL's reductions are
 used here as read off from their uniform, length-preserving structure [verify].
 
+*Remark (the converse).* A prefix-consistent io-PRG H with seed n^ε is itself an io-one-way function, so
+the hypothesis of Theorem 1 is equivalent to the object its proof uses. Put f(x) := H(1^N, s, 1^N) for
+|x| = N, where s is the first ⌈N^ε⌉ bits of x. A uniformly random N-bit string lies in the range of
+H(1^N, ·, 1^N) with probability at most 2^{⌈N^ε⌉−N} ≤ 1/2 for large N. So if a PPT A inverts f with
+probability ≥ 1/p(N) at all large N, the test "run A on the challenge and accept iff it returns a
+preimage" distinguishes H at output length L(n) = n with advantage ≥ 1/p(n) − 1/2^{n−⌈n^ε⌉} at all
+large n, contradicting Definition 2.7. So f is a strong, hence a weak, io-one-way function. (This is a
+standard argument; written out here, it has not been reviewed independently.) Consequently an
+unconditional proof of the conclusion of Theorem 1 along these lines must replace the object (for
+example by a hitting-set generator, a pseudodeterministic generator, or structure specific to rWPHP
+tests), not only weaken the hypothesis (Section 6, Problems 1 and 4).
+
 ## 3. Main theorem and proof
 
 ### 3.1 Setup
@@ -298,7 +358,8 @@ L′-terms are compositions of PV symbols and the ρ symbols; no recursion on ρ
 ### 3.3 The unrolling: families, seed blocks and teachers
 
 **KPT.** By (H), T ⊢ UP_{k,c}(g) for some c, hence T′ ⊢ UP_{k,c}(g). This is a ∀∃∀ sentence with an open
-matrix (the variable w ranges over strings 1^{(n)}). By Theorem 2.1 there are r and L′-terms t₁, …, t_r with
+matrix. (In KPT the variable w is unrestricted; the restriction "∀1^{(n)}" is written as an antecedent
+"w = 1^{(n)} →" inside the open matrix φ, as [KO17] do implicitly.) By Theorem 2.1 there are r and L′-terms t₁, …, t_r with
 
   T′ ⊢ ∀n ∀x¹ … x^r Δ_r,  Δ_r := ⋁_{i ≤ r} [ t_i(1^{(n)}, x¹, …, x^{i−1}) is a circuit with |t_i(…)| ≤ c·n^k ∧ (|x^i| = n → t_i(…)(x^i) = g(x^i)) ],
 
@@ -331,9 +392,16 @@ built (none for i = 1); each reads only the blocks created by the end of its own
 1. Substitute x^j := e_j*(1ⁿ, s) (j < i) into t_i and list the new ρ-occurrences of the resulting term as
    families (each with a fresh block). Let S_i be the number of blocks now created, and let f_i(1ⁿ, s_{≤S_i})
    be the replacement t_i*(1ⁿ, e₁*, …, e_{i−1}*).
-2. *Cap.* Let f_i′(1ⁿ, s_{≤S_i}) := f_i(1ⁿ, s_{≤S_i}) if that is a circuit on n inputs with at most c·n^k
-   gates, and otherwise a fixed one-gate circuit on n inputs. Then f_i′ is a PV symbol (with the seed
-   vector as an extra input), and PV proves that it prints a circuit of size ≤ c·n^k.
+2. *Cap.* Let f_i′(1ⁿ, s_{≤S_i}) := Norm(f_i(1ⁿ, s_{≤S_i}), n) if f_i(1ⁿ, s_{≤S_i}) is a circuit with
+   at most c·n^k gates (exactly the syntactic condition of disjunct i of Δ_r, with no condition on its
+   number of inputs), and otherwise a fixed one-gate circuit on n inputs. Here Norm(y, n) is the n-input
+   circuit that agrees with y under CircuitVal on n-bit inputs: we fix the convention that CircuitVal(y, x),
+   for a circuit y with a inputs, evaluates y on x truncated or padded with zeros to a bits, and Norm
+   replaces the inputs of y beyond the n-th by a constant-0 gate and, if a < n, adds n − a unused input
+   gates. (Any convention for CircuitVal under which such a normalization is PV-provable will do.) Then
+   |Norm(y, n)| ≤ |y| + n + 1, and PV ⊢ |x| = n → CircuitVal(Norm(y, n), x) = CircuitVal(y, x). So f_i′ is
+   a PV symbol (with the seed vector as an extra input), and PV proves that it prints a circuit on n
+   inputs of size ≤ c′·n^k, where c′ := c + 2.
 3. Let f̃_i′ be the seeded succinct language of f_i′ (Section 3.5), a unary PV symbol. By (H),
    T ⊢ UP_{k,c̃_i}(f̃_i′) for some c̃_i. By Lemma 3.4 below (applied with seed length σ_i(n) := S_i·σ₀(n))
    and the deduction theorem, PV ⊢ UP_{k,c̃_i}(f̃_i′) → (3.4)_i, where
@@ -386,7 +454,9 @@ Lemma 3.2, depends only on (n, s_{≤j}).
 **The solver σ_{n,s}.** For an instance I: if I = F̃_j(n, s) for some j ≤ R, let j be the least such
 index; output z_j(1ⁿ, s) if it is a solution of I, and otherwise the lexicographically first solution. If
 no family has computed instance I, output the lexicographically first solution. (Tuples with ℓ = 0 get
-the empty string.) σ_{n,s} is a solver, so 𝔐_{n,s} := (ℕ, σ_{n,s}) ⊨ T′.
+the empty string.) σ_{n,s} is a solver, so 𝔐_{n,s} := (ℕ, σ_{n,s}) ⊨ T′. Fixing the queried Skolem values
+and setting the others validly, so that the result is a model of the theory, follows [CKKO21, footnote 14,
+p. 11].
 
 **Lemma 3.3 (replacement).** If Good_{≤R}(n, s) holds, then for every L′-term τ whose ρ-occurrences are
 all listed families, τ^{𝔐_{n,s}}(1ⁿ, s) = τ*(1ⁿ, s).
@@ -401,11 +471,12 @@ empty string.) ∎
 
 This is Krajíček and Oliveira's Lemma 3.2 with an extra seed input. A precedent outside logic for placing
 a generator seed inside the direct-connection language, and absorbing the good seed as advice, is
-[CKKO21, Theorem 3.18, proof of Case 2, pp. 29–30] (Section 5).
+[CKKO21, Theorem 3.18, proof of Case 2, p. 30] (Section 5).
 
 **Seeded succinct language.** Let σ(n) be a polynomial-time computable length function with
 σ(n) ≤ n^{1/(2k)}/2 for large n, and let f(1ⁿ, s′), |s′| = σ(n), be a PV symbol that PV-provably prints the
-direct-connection description of a circuit C_{n,s′} on n inputs with at most c·n^k gates. Following
+direct-connection description of a circuit C_{n,s′} on n inputs with at most c·n^k gates, for a constant c.
+Following
 [KO17, (3.2)], encode each 4-tuple (1^{(n)}, u, v, w) of C_{n,s′} as
 
   (Bin(n)01^{(⌈n^{1/3k}⌉)}, s′, u, v, w, 1^{(t)}),
@@ -421,7 +492,8 @@ there is c_f such that
 
   PV ⊢ UP_{k,c̃}(f̃) → ∀1^{(n)} (n ≥ c_f) ∀s′ (|s′| = σ(n)) ∃x (|x| = n ∧ g(x) ≠ CircuitVal(f(1ⁿ, s′), x)).
 
-*Proof.* Let h′ be the following algorithm, with input x of length n and advice a of length n^{2/3}. Parse
+*Proof.* Let h′ be the following algorithm, with input x of length n and advice a of length ⌈n^{2/3}⌉
+(written n^{2/3} in [KO17] and in Lemma 2.2). Parse
 a as a pair ⟨D, s′⟩, with D a circuit on m(n) inputs and |s′| = σ(n). For each triple (u, v, w) of the
 lengths allowed at n (O(n^{2k+1}) of them), evaluate D on the corresponding padded tuple; collect the
 accepted triples as a direct-connection description; if this describes a circuit C on n inputs with at
@@ -432,7 +504,7 @@ for it by Lemma 2.2 (with d = 3k − 1, so g_{d+1} = g).
 Reason in PV. Fix n ≥ c_f and s′ with |s′| = σ(n), and suppose ∀x (|x| = n → g(x) = CircuitVal(f(1ⁿ, s′), x)).
 Instantiate UP_{k,c̃}(f̃) at 1^{(m(n))}: there is a circuit D with |D| ≤ c̃·m(n)^k = O(n^{1/2}) that agrees with
 f̃ on all m(n)-bit strings. The description of D takes O(n^{1/2} log n) bits and |s′| ≤ n^{1/(2k)}/2, so
-for large n the pair a := ⟨D, s′⟩, padded, has length exactly n^{2/3}. With this advice each evaluation of D
+for large n the pair a := ⟨D, s′⟩, padded, has length exactly ⌈n^{2/3}⌉. With this advice each evaluation of D
 takes O(n^{1/2} log n) steps, the triple loop takes O(n^{2k+2}) steps and the final evaluation O(n^{2k})
 steps, so for a suitable C₀ (fixed before c_f) h′ finishes within its clock, since k ≥ 3. D agrees with f̃
 on every tuple that carries this n and this s′, so the collected description is exactly that of
@@ -448,7 +520,7 @@ Two points of the proof carry the argument. UP_{k,c̃}(f̃) gives one circuit D 
 correct for every seed at once, so the seed costs only |s′| bits of advice. And Lemma 2.2 quantifies over
 all advice strings for one fixed algorithm, so the pair ⟨D, s′⟩ is covered.
 
-In stage i, Lemma 3.4 is applied to f := f_i′ and σ := σ_i, which satisfies the length condition by
+In stage i, Lemma 3.4 is applied to f := f_i′, with c′ in place of c, and σ := σ_i, which satisfies the length condition by
 Lemma 3.1.
 
 ### 3.6 One distinguisher
@@ -509,7 +581,8 @@ Work in 𝔐_{n,s} ⊨ T′.
   and e_i*(1ⁿ, s) is one: |e_i*| = n and g(e_i*) ≠ CircuitVal(f_i′(1ⁿ, s_{≤S_i}), e_i*).
 - *The KPT disjunction fails.* Evaluate Δ_r in 𝔐_{n,s} at x^j := e_j*(1ⁿ, s). By Lemma 3.3,
   t_i^{𝔐_{n,s}}(1ⁿ, x¹, …, x^{i−1}) = f_i(1ⁿ, s_{≤S_i}). If disjunct i held, f_i would be a circuit with at most
-  c·n^k gates, so f_i′ = f_i, and f_i(x^i) = g(x^i) with |x^i| = n, contradicting the previous item. So every
+  c·n^k gates, so f_i′ = Norm(f_i, n), and, with |x^i| = n,
+  CircuitVal(f_i′, x^i) = CircuitVal(f_i, x^i) = g(x^i), contradicting the previous item. So every
   disjunct is false.
 
 But 𝔐_{n,s} ⊨ T′ and T′ ⊢ ∀n ∀x Δ_r. This contradiction refutes (H).
@@ -522,13 +595,30 @@ generator outputs. Each (3.4)_i holds at every n ≥ c_i, so any single good (n,
 This is why io-security of H, against one machine, suffices.
 
 *Remark (why the seeds must be short).* The seed vector enters the advice of Lemma 3.4, which must stay
-below n^{2/3} with KO17's parameters, alongside the circuit D of size c̃·m^k with m ≈ n^{1/(2k)} + |s|. With
-seeds of length n^a, the requirement c̃·(2n^a)^k ≤ n^{2/3} needs a·k < 2/3. A randomized teacher that uses
-poly(n) ≥ n random bits does not fit; seeds of length O(log n) fit but can be enumerated, which turns the
-teacher into a deterministic polynomial-time construction. Seeds of length n^ε, ε < 1/(2k), are the range
-in which a generator is needed and fits.
+below ⌈n^{2/3}⌉, alongside the circuit D of size c̃·m^k, where m is the tuple length. Two budgets apply.
+- *With KO17's fixed tuple length* m(n) = ⌈n^{1/(2k)}⌉, used in this paper, the seeds must fit inside the
+  tuple, so the total seed length must be below n^{1/(2k)}; with seeds of length n^ε this means
+  ε < 1/(2k) (we use ε = 1/(4k) and Lemma 3.1).
+- *With a re-parametrized tuple length* m ≈ n^{1/(3k)} + n^a for seeds of length n^a, the advice bound
+  c̃·(2n^a)^k ≤ n^{2/3} needs a·k < 2/3, that is a < 2/(3k). The time bound must also hold: h′ makes
+  O(n^{2k+1}) evaluations of D, each of cost about n^{a·k}, within n^{3k−1} steps, which needs
+  a·k < k − 2; for k ≥ 3 this follows from a·k < 2/3.
+
+A randomized teacher that uses poly(n) ≥ n random bits does not fit either budget; seeds of length
+O(log n) fit but can be enumerated, which turns the teacher into a deterministic polynomial-time
+construction. Seeds of length n^ε with ε below these bounds are the range in which a generator is needed
+and fits.
 
 ## 4. Relativization
+
+Fix an oracle O. PV(O) is PV with the characteristic function of O allowed in the recursion that
+builds function symbols, so its symbols are the polynomial-time oracle algorithms; True₀(O) is the set of
+universal sentences of its language true in (ℕ, O); rWPHP(PV(O)) is rWPHP for pairs of PV(O) symbols.
+UP^O_{k,c}(f) is UP_{k,c}(f) with oracle circuits: circuits that may contain O-gates, each counted as one
+gate, evaluated by the PV(O) symbol CircuitVal^O. Since a circuit without O-gates is an oracle circuit,
+PV(O) proves UP_{k,c}(f) → UP^O_{k,c}(f), so unprovability of UP^O_{k,c}(h) implies unprovability of the
+same sentence with plain circuits. (Lemma 3.4 only evaluates the rebuilt circuit, so the proof works
+with either reading.)
 
 **Theorem 1 relativizes**: for every oracle O, if an io-one-way function exists relative to O (against
 PPT^O inverters), then for every k there is a unary PV(O) symbol h such that for no c does
@@ -543,10 +633,15 @@ PV(O) + rWPHP(PV(O)) + True₀(O) prove UP^O_{k,c}(h). Each ingredient relativiz
 - The construction of Section 3 and the distinguisher A* use H, the families and the solver check as black
   boxes.
 
-**Consequence.** If, relative to some oracle O, the conclusion of Theorem 1 fails for some k, then no
-io-one-way function exists relative to O. So a relativized world in which PV + rWPHP(PV) + True₀ proves a
-fixed-polynomial upper bound for every h ∈ PV(O) has no io-one-way function, and any proof of the
-unconditional statement must work in such worlds as well.
+**Remark (contrapositive).** If, relative to some oracle O, the conclusion of Theorem 1 fails for some
+k, then no io-one-way function exists relative to O. We do not know whether such an oracle exists (open),
+and we exhibit none. Two natural families of oracles satisfy the conclusion instead: random oracles,
+relative to which io-one-way functions exist with probability 1 (a standard fact); and any O with
+P^O = PSPACE^O (our argument, not reviewed independently), where for each pair the
+lexicographically first solution can be found bit by bit in FP^O, so rWPHP(PV(O)) has polynomial-time
+solvers relative to O and the relativized [KO17] argument applies (the solver route of Section 1.4). If
+such an oracle does exist, a relativizing proof of the unconditional statement is ruled out; a
+non-relativizing proof would not be.
 
 ## 5. Related work
 
@@ -564,11 +659,15 @@ function, applied to the KPT witnessing of Krajíček and Oliveira.
   hardness against uniform circuits constructed with n^δ bits of advice), where δ = 1/2k". [CKKO21] use
   instead the pseudodeterministic PRG of Lu, Oliveira and Santhanam [LOS21] (their Theorem 3.16), and name
   two of its limitations as "more serious issues" (p. 12): two-sided error, and "G′ only works infinitely
-  often". The second does not arise here, because the Santhanam–Williams step we use holds at every large
-  length (Section 3.7). One-way functions do not appear in the body of [CKKO21] (keyword search; they
+  often". That remark concerns their lower bound against ZPP-uniform circuits, which is not an
+  almost-everywhere lower bound. Where the lower bound is almost everywhere, [CKKO21] already absorb an
+  infinitely-often generator: in the proof of Theorem 3.18, Case 2 (p. 30), good seeds exist at infinitely
+  many lengths and the conclusion "H_b ∈ io-DTIME[n^b]/o(n)" contradicts their almost-everywhere advice
+  hierarchy (Lemma 2.5). Our use of io-security (Section 3.7) is the same device; it is not a difference
+  from [CKKO21]. One-way functions do not appear in the body of [CKKO21] (keyword search; they
   appear in bibliography titles).
 - **Seed concatenation inside the direct-connection language: [CKKO21, Theorem 3.18, proof of Case 2,
-  pp. 29–30].** "We use this generator to define the following language L^G_A = {(n, a, i) | a ∈ {0,1}^{n^ε},
+  p. 30].** "We use this generator to define the following language L^G_A = {(n, a, i) | a ∈ {0,1}^{n^ε},
   i ∈ {0,1}^{O(k log n)}, A(1ⁿ, G_n(a)) ≠ ⊥, and ⟨C_n^{G_n(a)}⟩_i = 1}, which can be viewed as the
   concatenation of the languages n^ε-DCL(C_n^{G_n(a)}) over all seeds a ∈ {0,1}^{n^ε} of the PRG G_n." A
   single small circuit for this language, together with a good seed as advice, gives a contradiction with
@@ -581,6 +680,11 @@ function, applied to the KPT witnessing of Krajíček and Oliveira.
   per round. We answer the rWPHP Skolem symbols with generator outputs from short seeds instead. That this
   works rests on rWPHP solutions being checkable in polynomial time, which gives the distinguisher of
   Section 3.6.
+- **The per-run solver model: [CKKO21, footnote 14, p. 11].** "on each input, the student in the
+  Student-Teacher protocol queries F′ on a constant number of inputs, and setting the remaining values of
+  F′ in a valid way guarantees the correctness of the protocol, since it agrees with some model of the
+  theory." This is the device behind our models 𝔐_{n,s} (Section 3.4), which fix the queried Skolem values
+  and fill in the rest with valid solutions.
 - **The unrolling** is Krajíček and Oliveira's [KO17, §4]: KPT once, then one application of the
   formalized Santhanam–Williams lemma and of Herbrand's theorem per round. Their induction is on PV-provable
   disjunctions; with ρ present the counterexample functions are correct only in the models 𝔐_{n,s}, so we
@@ -634,29 +738,58 @@ known to experts is high.
 ## 6. Open problems
 
 1. **The unconditional statement.** Does PV + rWPHP(PV) + True₀ (or PV + rWPHP(PV)) fail to prove
-   UP_{k,c}(h) for some h ∈ PV, for every k, with no hypothesis? Open. By Section 1.4 it holds if
-   P ⊄ SIZE[n^k] for all k, and if rWPHP(PV) has a polynomial-time solver; by Theorem 1 it holds if an
-   io-one-way function exists. By Section 4, any oracle relative to which it fails has no io-one-way
-   function. The proof of Theorem 1 needs, for every finite adaptive list of rWPHP instance families, a
-   polynomial-time teacher with seeds of length n^{o(1)} (below n^{1/(2k)}) that solves all of them at one
-   common length for some seed. A deterministic polynomial-time construction of elements of dense
-   polynomial-time sets, correct at all large lengths, would also serve (the proof of Section 3 with empty
-   seeds, where Good holds at every large n); no such construction is known unconditionally.
+   UP_{k,c}(h) for some h ∈ PV, for every k, with no hypothesis? Open. By Section 1.4, for a given k it
+   holds if P ⊄ SIZE[n^k] for that k, if every axiom of rWPHP(PV) has a polynomial-time solver, and in
+   particular if E ⊄ io-SIZE[2^{εn}] for some ε > 0 (via [IW97]); by Theorem 1 it holds if an io-one-way
+   function exists. By Section 4, any oracle relative to which it fails has no io-one-way function; no
+   such oracle is known. The proof of Theorem 1 needs, for every finite adaptive list of rWPHP instance
+   families, a polynomial-time teacher with seeds of length n^{o(1)} (below n^{1/(2k)}) that solves all of
+   them at one common length for some seed. A deterministic polynomial-time construction of elements of
+   dense polynomial-time sets, correct at all large lengths, would also serve (the proof of Section 3 with
+   empty seeds, where Good holds at every large n); no such construction is known unconditionally. By the
+   remark after Lemma 2.8, the generator the proof uses is equivalent to an io-one-way function, so an
+   unconditional proof along these lines must replace that object, not only weaken the hypothesis.
+   *A possible approach (speculative).* A win-win on io-one-way functions: if one exists, Theorem 1
+   applies; if none exists, inverters succeed at almost all lengths. A first, falsifiable step would be
+   to decide whether "no io-one-way function and P ⊆ SIZE[n^k]" implies that P has FBPP-uniform
+   approximate circuits of size O(n^k) with n^ε advice at infinitely many lengths (through average-case
+   learning of SIZE[n^k] from inverters), which could then be played against an almost-everywhere
+   lower bound as in [CKKO21, Theorem 3.21] or used as a short-advice teacher. The obstacle is that such
+   learners are average-case over a sampled concept, while [KO17] needs the worst-case h.
 2. **APC₁ and dWPHP.** The method stops at rWPHP because the distinguisher A* must check, in polynomial
    time, that a teacher's answer solves its instance. A dWPHP solution (a string outside the range of a
    map) can be checked only in coNP, so A* would not be a PPT machine. Extending Theorem 1 to APC₁ this
    way needs a generator secure against tests with an NP component, or a different test of the answers.
    Krajíček and Oliveira's problem for APC₁ [KO17, §1] and [CKKO21, Open Problem 6] remain open.
+   *A possible approach.* Test a downstream event in place of solution validity: the event "the
+   Herbrand counterexample produced in this round refutes f_i′" is checkable in polynomial time even when
+   "the teacher's answer is a dWPHP solution" is not, and it could be combined with the 1/n^c-per-round
+   randomized witnessing of [CKKO21, Theorem 4.7] and the seeded advice. This needs a new form of
+   Lemma 3.3 for teachers that may be wrong while every counterexample checks out. A wrong Skolem value
+   does not give a model of T′ in general, so one would need a model in which only the queried values
+   matter, as in [CKKO21, footnote 14], and a bound on how often a wrong but unrefuted value occurs.
 3. **Does PV₁ + BB(Σ^b_1) prove rWPHP(PV)?** If it does, then PV + rWPHP(PV) is contained in
    PV₁ + BB(Σ^b_1), and Ježil and Tsintsilidas's Theorem 6.7 [JT26] (a preprint) would give the conclusion
    of Theorem 1 for PV + rWPHP(PV) unconditionally. (The version with True₀ would need, in addition, that
    their argument tolerates added true universal axioms, as [KO17]'s does; we have not checked this
    [verify].) The same question for the subtheory PV₁ + BB(sΣ^b_1, log) of their Corollary 6.10 is weaker
-   in its conclusion. We have not checked either question, and found no statement of it.
+   in its conclusion. We have not checked either question, and found no statement of it. A positive
+   answer would have a cost. rWPHP(PV) is equivalent to a single ∀Σ^b_1 sentence about circuits
+   [Jeř07, §2], and it lies among the ∀Σ^b_1 consequences of S¹₂ + sWPHP(PV) [Jeř07, Theorem 2.4]. If
+   PV₁ + BB(Σ^b_1) is contained in S¹₂ [verify], a positive answer would give an S¹₂-proof, and Buss's
+   witnessing theorem [Jeř07, Theorem 2.2] would then give a deterministic polynomial-time algorithm
+   that, given circuits C : {0,1}^ℓ → {0,1}^{ℓ−1} and D, finds x with D(C(x)) ≠ x. We know of no such
+   algorithm. This is a heuristic consideration; we do not claim the answer.
 4. **Weaker hypotheses.** The proof uses two-sided pseudorandomness only through the single distinguisher
    A*. Is a one-sided object (a hitting-set generator with short seeds, against uniform tests that also
    receive the earlier seeds as input) enough? The answer would show whether the conclusion of Theorem 1
-   needs more than derandomization of one-sided tests.
+   needs more than derandomization of one-sided tests. The proof needs only, for each good s_{<j}, some
+   good s_j. One way to state the requirement as a single object: a polynomial-time H with seed length
+   n^ε such that, for every uniform family of tests T_n(aux, w) that accept at least half of all w for
+   every aux, there are infinitely many n at which, for every aux, some seed is accepted. (The test is
+   worst-case over aux; this is where two-sided security was used.) Does such an "auxiliary-input
+   hitting-set generator" imply an io-one-way function? If it does not, it is a weaker hypothesis that
+   suffices.
 
 ## 7. Review status and limitations
 
@@ -673,21 +806,43 @@ The status at the top applies. In detail:
   tuple, the advice is the pair ⟨D, s′⟩, and Lemma 2.2's quantifier over all advice strings covers the
   pair. It holds at the level of detail of [KO17]'s own proof, which also leaves the PV formalization of
   the reconstruction unwritten.
-- **Changes in this text.** The rWPHP formulation of Section 2.2 (truncated compressor, one Skolem symbol
-  per pair, no validity test) differs from the reviewed notes, which used the circuit form with a validity
-  patch; the change removes a case and has not been separately reviewed. This text is a rewrite of the
-  reviewed notes and has not itself been reviewed.
+- **Review of this text.** One further independent automated review was given only this text (as a
+  cold referee) and read the sources at first hand: [KO17], [CKKO21] and [Jeř07]. It re-derived every
+  step of Section 3: the Skolemization, the stage construction, the dependency order, the replacement
+  lemma, the seeded Santhanam–Williams step, the sequential hybrid and the final model argument. It also
+  checked the rWPHP formulation of Section 2.2 (truncated compressor, one Skolem symbol per pair, no
+  validity test), which earlier reviews had not covered, and the quotations and page numbers of [KO17]
+  and [CKKO21]. Verdict: pass with minor revisions; no gap that breaks Theorem 1. Its points have all
+  been applied:
+  - the hardness route of Section 1.4 and the sharper statement of what Theorem 1 adds;
+  - the relativization remark of Section 4 weakened, with UP^O defined;
+  - the route from dWPHP to rWPHP in Section 2.2 corrected to go through [Jeř07, Theorem 3.1(iii) and
+    Corollary 3.2], with the conservativity fact cited to [Jeř07, Theorem 2.4] (both checked at source);
+  - the contrast with [CKKO21] softened, with [CKKO21, Theorem 3.18, Case 2] and footnote 14 cited as
+    precedents;
+  - the cap of Section 3.3 made to test exactly the condition of the KPT disjunct, with an explicit
+    normalization of the input arity;
+  - the converse remark after Lemma 2.8;
+  - smaller corrections (the open matrix of the KPT step, the seed-length remark, rounding of the advice
+    length, page numbers);
+  - its suggestions on the open gaps, added to Section 6.
+
+  One suggestion was not adopted: the reviewer recalled that the search problem of rWPHP appears as the
+  "Lossy Code" problem in Korten's FOCS 2021 paper; we did not find it in that paper (arXiv 2106.00875v3)
+  and do not cite it. The revisions applying the review have not themselves been reviewed.
 - **Lemma 2.8** (io-one-way function ⇒ prefix-consistent io-PRG) is assembled from standard reductions; the
-  io forms are argued here, not cited from a source [verify].
+  io forms are argued here, not cited from a source [verify]. The reviewer agreed with this tag.
 - Nothing here is machine-checked.
 
 **Limitations.**
 - *Conditional.* The hypothesis is an io-one-way function against uniform adversaries. The conclusion is
   open without it.
 - *Theory.* PV + rWPHP(PV) + True₀, a subtheory of APC₁ + True₀; APC₁ is not addressed.
+- *Reach.* A gain in precision only: no open problem named in the literature is resolved.
 - *Prior art.* High risk for the method (Section 5); the search was not complete.
-- *Content beyond soundness.* Theorem 1 says something beyond the soundness of T only if P ⊆ SIZE[n^k]
-  for some k (Section 1.4).
+- *Content beyond known routes.* For a given k, Theorem 1 says something beyond soundness and the
+  solver and hardness routes only if P ⊆ SIZE[n^k], some axiom of rWPHP(PV) has no polynomial-time
+  solver, and E ⊆ io-SIZE[2^{εn}] for every ε > 0 (Section 1.4).
 
 **What to attack first.** (1) Lemma 3.2 and Claim 3.5: whether any family can depend on its own seed
 block, for example through a collision between instances of different families, or through the
@@ -707,10 +862,9 @@ reader prefers. (4) Lemma 2.8: the io forms of Yao's and HILL's reductions.
   provability in bounded arithmetic. FOCS 2021; ECCC TR21-095 (version of 7 July 2021), read at source.
   Used (printed page numbers of the ECCC version): Theorem 1.2 (p. 4); Theorem 1.5 (p. 7); §1.3 (pp. 9,
   11–12); §1.4, Open Problems 3 and 6 (p. 13); Theorems 3.2 and 3.3 (p. 20); Theorem 3.18 and its proof
-  (pp. 29–30); Theorem 4.7 and its proof (p. 41).
+  (pp. 29–30; Case 2 on p. 30); Remark 4.6 and Theorem 4.7 and its proof (p. 41); footnote 14 (p. 11).
 - [CLOW26] L. Chen, J. Li, I. C. Oliveira, R. Williams [verify: author list]. A theory for probabilistic
-  polynomial-time reasoning. arXiv:2602.09302, 2026 (STOC 2026 [verify]). Preprint; Definition 6.1 and
-  the conservativity remark [verify].
+  polynomial-time reasoning. arXiv:2602.09302, 2026 (STOC 2026 [verify]). Preprint; Definition 6.1 [verify].
 - [Coo75] S. A. Cook. Feasibly constructive proofs and the propositional calculus. STOC 1975, pp. 83–97.
 - [Gol01] O. Goldreich. Foundations of Cryptography, Volume 1: Basic Tools. Cambridge University Press,
   2001. [verify] (theorem and section numbers)
@@ -718,10 +872,17 @@ reader prefers. (4) Lemma 2.8: the io forms of Yao's and HILL's reductions.
   function. SIAM Journal on Computing 28(4), pp. 1364–1396, 1999. [verify]
 - [ILW23] R. Ilango, J. Li, R. Williams. Indistinguishability obfuscation, range avoidance, and bounded
   arithmetic. STOC 2023; ECCC TR23-038. [verify]
+- [IW97] R. Impagliazzo, A. Wigderson. P = BPP if E requires exponential circuits: derandomizing the XOR
+  lemma. STOC 1997, pp. 220–229. Used in its almost-everywhere form: if a language in E requires circuits
+  of size 2^{εn} at almost all lengths, a generator with seed length O(log m), computable in time
+  poly(m), fools circuits of size m at all large m [verify: theorem number].
 - [Jeř04] E. Jeřábek. Dual weak pigeonhole principle, Boolean complexity, and derandomization. Annals of
-  Pure and Applied Logic 129, pp. 1–37, 2004. [verify] (abstract and §4)
+  Pure and Applied Logic 129, pp. 1–37, 2004. Author's preprint of 25 November 2003: definition of
+  dWPHP(PV) (p. 2) read at source; the rest [verify] (abstract and §4).
 - [Jeř07] E. Jeřábek. On independence of variants of the weak pigeonhole principle. Journal of Logic and
-  Computation 17(3), 2007. [verify] (definition of rWPHP, Theorem 3.1(iii))
+  Computation 17(3), 2007 [verify: venue]. Author's copy of 16 March 2007, read at source: definition of
+  rPHP (p. 4), Theorems 2.2 and 2.4 (pp. 4–5), Theorem 3.1 (pp. 5–6), Corollary 3.2 and the remark after
+  it (p. 7).
 - [JT26] O. Ježil, D. Tsintsilidas. Parallelism and adaptivity in Student-Teacher witnessing.
   arXiv:2602.19934v1, February 2026. Preprint; read at source: abstract item (c), footnote 1 (p. 3),
   Theorems 1.13 and 1.15 (p. 12), Theorem 6.7, Corollary 6.10.

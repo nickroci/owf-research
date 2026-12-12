@@ -4,7 +4,8 @@ Paper proofs on barriers in meta-complexity and for deriving circuit lower bound
 functions. They are separate from the Lean development in this repository: **nothing here is
 machine-checked, and nothing here has been peer reviewed.** Each paper has been checked by automated review only, and
 each states its own review status and scope limits. A read by an outside expert is needed before
-any result is claimed. The results are barriers; they are not a route to one-way functions, to
+any result is claimed. Most results are barriers, and one is a counterexample to a published
+conjecture; none is a route to one-way functions, to
 circuit lower bounds or to P ≠ NP.
 
 | paper | summary | status |

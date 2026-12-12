@@ -110,7 +110,7 @@ bound for FIND1.
 4. **The FIND1 consequence, written out** (Section 7). A linear block-sensitivity form of Theorem 14
    implies psP^dt(FIND1) = Ω(n); hence so does Conjecture 16. This is a known observation: GIPS state it
    for the sensitivity question in §1.2, and Dahiya's thesis calls it "a straightforward observation"
-   [Dah24, §7.7, p. 185] [verify]. We include a proof for completeness, because the promise fraction and
+   [Dah24, §7.7, p. 185]. We include a proof for completeness, because the promise fraction and
    the input lengths need a little care. We claim nothing new here.
 
 ### 1.4 What this does and does not settle
@@ -480,7 +480,7 @@ text, re-derived every inequality and found no gap.
 GIPS assert, in §1.2 and after Theorem 14, that colouring bounds imply bounds for FIND1, without a written
 proof. Dahiya's thesis states the block-sensitivity form: "It is a straightforward observation that
 showing every proper colouring is d-sensitive implies a lower bound of d on the pseudo-deterministic query
-complexity of PromiseFIND1." [Dah24, §7.7, p. 185] [verify]. (PromiseFIND1 is FIND1.) The statement below
+complexity of PromiseFIND1." [Dah24, §7.7, p. 185]. (PromiseFIND1 is FIND1.) The statement below
 is therefore known. We include a proof for completeness, because the heavy point given by a colouring
 bound has only a constant fraction α₀ of ones, which may be below FIND1's promise of 1/2, and because the
 lengths need padding.
@@ -605,7 +605,7 @@ asymptotics, but they are consistent with heavy colourfulness much smaller than 
   either the monotone or the anti-monotone block sensitivity is Ω(n^{1/3}) at a point of weight at least n/2
   (abstract of ECCC TR23-039 rev. 1, read at source; theorem number and section [verify]). The journal
   version in *computational complexity* (2025) was not read in full [verify].
-- **Dahiya's thesis** [Dah24] [verify]. Its §7.7 contains the CDM colouring result and mentions only
+- **Dahiya's thesis** [Dah24]. Its §7.7 contains the CDM colouring result and mentions only
   Conjecture 16 as open. It states the observation of Lemma 7.2 (p. 185). It does not mention
   colourfulness or Conjecture 17. It was read in full during the preparation of this note, but not by
   the writer of this text.

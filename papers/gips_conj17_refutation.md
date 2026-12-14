@@ -368,8 +368,9 @@ sensitivities at heavy points were 8 to 22 for m = 12 to 30 (Section 8).
 
 **Remark 5.4** (consistency with Theorem 14). Every proper colouring has a heavy point of block sensitivity
 Ω(√m) by GIPS's Theorem 14. Colourfulness counts distinct colours in the closed neighbourhood; block
-sensitivity counts disjoint colour-changing blocks. At a point neither bounds the other, so an O(√m) bound
-on colourfulness contradicts nothing proved.
+sensitivity counts disjoint colour-changing blocks. Each additional colour in the neighbourhood gives
+a distinct sensitive singleton, so colourfulness minus one is at most sensitivity, which in turn is at
+most block sensitivity. An upper bound on colourfulness is therefore consistent with Theorem 14.
 
 **Remark 5.5** (the order of the bound). One-level block compositions pay about s inside a block and about
 (m/s)L across blocks, so √m looks like their natural limit. This is a heuristic, not a claim. Whether some
@@ -622,7 +623,7 @@ Conjecture 17. Automated searches (December 2026) also covered every work citing
 by title and snippet, and a full-text search of the works citing GIPS for colouring terms. None of them
 mentions Conjecture 17 or an upper bound on colourfulness. This is not a complete literature search.
 
-## 10. Open problems
+## 10. Open problems as of 12 December 2026
 
 1. **Conjecture 16** (linear sensitivity at a heavy point). Open. Every "first good block" composition has
    linear sensitivity (Remark 5.3), so sublinear sensitivity, if it exists, needs a block selector without
@@ -714,8 +715,8 @@ The status at the top applies. In detail:
 - *Reading of Conjecture 17.* The refutation is of Conjecture 17 as stated: β over the whole m-cube,
   neighbours the m single-bit flips, Ω(n) read with √m = o(n). Section 6 treats the variant on constraint
   vectors; Section 10 lists what remains.
-- *Prior art.* The search of Section 9 is not complete. Dahiya's thesis and the CDM journal version were
-  not read by us.
+- *Prior art.* The search of Section 9 is not complete. Dahiya's thesis was read in full during
+  preparation by another reader (Section 9). The CDM journal version was not read in full.
 - *Scope.* This removes a proposed route to a linear pseudo-deterministic lower bound for FIND1. It does not
   give or exclude such a bound.
 
@@ -739,8 +740,8 @@ between prefix and suffix). (4) Step 4 of Theorem 6.2 (at most one changed coord
   confirmed; content not read [verify].
 - [Dah24] Y. Dahiya. Exploring size complexity and randomness in the query model. PhD thesis, Homi Bhabha
   National Institute (Institute of Mathematical Sciences, Chennai), 2024. Examined thesis; not
-  peer-refereed. §7.7 (Theorem 7.7.3; the observation quoted on p. 185). [verify] (not read by the writer
-  of this text)
+  peer-refereed. §7.7 (Theorem 7.7.3 and the observation quoted on p. 185). See Section 9 for the
+  scope of the source check.
 - [DM47] A. Dvoretzky, Th. Motzkin. A problem of arrangements. Duke Mathematical Journal 14(2),
   pp. 305–313, 1947. DOI 10.1215/S0012-7094-47-01423-3. Bibliographic data confirmed; the cycle lemma as
   stated there [verify].

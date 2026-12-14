@@ -1,0 +1,30 @@
+name: Publish README
+on:
+  push:
+    branches: [main]
+    paths: [README.md, .github/workflows/readme-pages.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: pages
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: github-pages
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          repository: nickroci/nickroci.github.io
+          ref: 941dc46728b6ecb5ec7c445176beb0c00abdcfc4
+          persist-credentials: false
+      - run: python3 -m pip install -r requirements.txt
+      - run: |
+          python3 build.py
+          grep -q 'class="readme"' public/owf-research/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public/owf-research
+      - run: sleep 10
+      - uses: actions/deploy-pages@v5

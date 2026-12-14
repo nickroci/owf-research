@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One-way functions and provability in True₀ | OWF Research</title>
+<meta name="description" content="A Lean 4 formalization connecting infinitely often strong one-way functions to unprovability of average-case inversion in the true universal theory of PV.">
+<link rel="canonical" href="https://nickroci.github.io/owf-research/">
+<style>
+body{margin:auto;padding:0 6vw 5rem;max-width:850px;background:#faf9f4;color:#172e32;font:1.17rem/1.6 Georgia,serif}
+header,small{font:600 .8rem/1.6 monospace;letter-spacing:.08em;text-transform:uppercase;color:#086658}
+header{display:flex;justify-content:space-between;border-bottom:1px solid #b1c3ba;padding:2rem 0}
+h1{font:normal clamp(2.6rem,7vw,5rem)/1.04 Georgia;letter-spacing:-.045em;margin:1em 0 .5em}
+p{max-width:68ch}article{background:#e5efe8;padding:1.5rem 5%;margin:2em 0;border-left:4px solid #086658}
+a{color:#086658;text-underline-offset:4px}a:hover{color:#953c22}
+h2{font:normal 1.8rem Georgia;margin-top:1.6em}li{margin:.5em 0}
+</style></head>
+<body><header>OWF Research<a href="https://github.com/nickroci/owf-research">GitHub ↗</a></header>
+<main><h1>One-way functions and provability in True₀</h1>
+<p>When can a theory prove that a function is easy to invert? This Lean 4 project studies that question in True₀, the theory of all true universal sentences in the language of polynomial-time functions.</p>
+<article><small>Main theorem · conditional</small>
+<p>For every polynomial-time function <i>f</i>, the following statements are equivalent under the hypotheses below.</p>
+<ol><li>True₀ proves no member of the family of average-case inversion statements InvAvg(<i>f</i>).</li>
+<li><i>f</i> is strongly one-way at infinitely many input lengths against uniform probabilistic polynomial-time algorithms.</li></ol>
+<a href="https://github.com/nickroci/owf-research#the-result">Read the precise statement and definitions →</a></article>
+<h2>What Lean checks</h2>
+<p>The proof takes two explicit inputs. The implication from one-wayness to unprovability uses KPT witnessing. The reverse implication uses a pseudorandom generator with logarithmic seed length secure against circuits of fixed polynomial size. The equivalence leaves open whether one-way functions exist.</p>
+<p><a href="https://github.com/nickroci/owf-research/tree/main/OwfProvability">Browse the Lean proofs</a> · <a href="https://github.com/nickroci/owf-research/blob/main/SORRIES.md">Check proof status</a> · <a href="https://github.com/nickroci/owf-research/blob/main/PRIOR_ART.md">Related work</a></p>
+<h2>Research notes</h2>
+<p>Separate drafts explore query complexity, oracle constructions and barriers in meta-complexity. These drafts have received automated review only. They have neither been machine-checked nor peer reviewed.</p>
+<a href="https://github.com/nickroci/owf-research/tree/main/papers">Browse the research notes →</a></main></body></html>

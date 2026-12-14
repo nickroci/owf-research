@@ -1,12 +1,12 @@
 # Research notes
 
-Paper proofs on barriers in meta-complexity and for deriving circuit lower bounds from one-way
-functions. They are separate from the Lean development in this repository: **nothing here is
+These notes cover query complexity and barriers in meta-complexity and circuit complexity.
+They are separate from the Lean development in this repository. **Nothing here is
 machine-checked, and nothing here has been peer reviewed.** Each paper has been checked by automated review only, and
 each states its own review status and scope limits. A read by an outside expert is needed before
-any result is claimed. Most results are barriers; one is a counterexample to a published
-conjecture, and one is an unprovability result conditional on one-way functions. None is a route to one-way functions, to
-circuit lower bounds or to P ≠ NP.
+any result is claimed. The notes include a counterexample to a published conjecture, a query lower
+bound for PromiseFind1 and an unprovability result conditional on one-way functions. None is
+a route to one-way functions, to circuit lower bounds or to P ≠ NP.
 
 | paper | summary | status |
 |---|---|---|
@@ -17,5 +17,6 @@ circuit lower bounds or to P ≠ NP.
 | [Pass complexity of one-way functions on two-tape machines](pass_complexity_two_tape.md) | Classifies when one-way functions exist for machines with t ≥ 2 external read-write tapes, O(log n) memory and r scans (r − 1 head reversals): no OWF for r ≤ 2, and results by r above that. | Draft. Automated review only, not peer reviewed; several results are proof sketches (see its Status paragraph). |
 | [Hypercube colourings with few colours near every heavy point: Conjecture 17 of Goldwasser, Impagliazzo, Pitassi and Santhanam is false](gips_conj17_refutation.md) | For every q ≥ 2 and m ≥ 16(q+1), a proper colouring of the m-cube in which every point with at least m/q ones is at most 2√((q+1)m) + q colourful, so GIPS (CCC 2021) Conjecture 17 is false as stated, for every constant fraction of ones. The key step is a cycle-lemma choice rule giving L(2k, k) = 3 for the one-layer up-variety. The colourful variant on constraint vectors is refuted too (O(√m) for every bounded-arity CSP with a constant falsified fraction). Conjecture 16 (sensitivity), its block-sensitivity form and a linear pseudo-deterministic bound for FIND1 remain open. | Draft; automated review only (two independent reviews for each refutation), not peer reviewed, not machine-checked. The FIND1 lemma of Section 7 is a known observation, included with a proof for completeness. |
 | [One-way functions and the unprovability of fixed-polynomial circuit upper bounds in PV with the retraction weak pigeonhole principle](owf_ko17_rwphp.md) | If infinitely-often one-way functions exist, then for every k there is h ∈ P such that PV + rWPHP(PV) + True₀ does not prove h ∈ SIZE[n^k]; the proof relativizes. A conditional partial answer, for a subtheory of APC₁, to the open problem of Krajíček and Oliveira (LMCS 2017, §1). New statement, known technique: every ingredient is in Carmosino–Kabanets–Kolokolova–Oliveira (FOCS 2021), and the prior-art risk for the method is high. | Draft; automated review only (two independent reviews of the argument; the seeded Krajíček–Oliveira lemma checked against the source afterwards; one further independent review of the text, pass with minor revisions, applied), not peer reviewed, not machine-checked. Conditional; the unconditional statement and APC₁ remain open. A precision result: under a.e. exponential hardness of E the conclusion also follows from Impagliazzo–Wigderson and Krajíček–Oliveira (Section 1.4). |
+| [Randomized AND decision trees for PromiseFind1](and_tree_promisefind1.md) | Every fixed solution requires Ω(√n) randomized positive AND queries at error 1/3. The proof finds Ω(√n) sensitive additions at one promised input, answering the question of Chattopadhyay, Dahiya and Mahajan (MFCS 2023, p. 34:4). | Draft. Two independent automated reviews of the underlying proof. No peer review or machine verification. GIPS Conjecture 16 remains open. |
 
 Citations marked [verify] in the papers were not confirmed at source.

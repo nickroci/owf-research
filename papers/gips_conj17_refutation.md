@@ -4,6 +4,10 @@
 
 Draft of 12 December 2026.
 
+> **Update, 15 December 2026.** A [companion draft](gips_conj16_refutation.md)
+> proposes a counterexample to Conjecture 16 for single-bit sensitivity.
+> The open-problem statements below reflect the date of this earlier draft.
+
 **Status.** Not peer reviewed. Checked by automated review only. Not machine-checked. A read by an
 outside expert is needed before any result here is claimed. The status of each result differs and is
 stated next to it and in Section 11:

@@ -113,11 +113,12 @@ The shared random tape makes the expected cost at X explicit. For OR queries the
 same counting step fails, since a single disjunction over [n] ∖ X distinguishes X
 from all the neighbours at once.
 
-**What remains open.** Goldwasser, Impagliazzo, Pitassi and Santhanam ask for
+**Relation to sensitivity.** Goldwasser, Impagliazzo, Pitassi and Santhanam ask for
 *linear* single-bit sensitivity at an input with a constant fraction of ones for
 every proper colouring, meaning a choice function on all nonempty subsets of [n]
 [GIPS21, Conjecture 16]. Theorem 1 gives a square-root bound in one direction.
-Conjecture 16 remains open.
+A [companion draft](gips_conj16_refutation.md) proposes a counterexample to
+the linear bound for single-bit sensitivity.
 
 ## References
 

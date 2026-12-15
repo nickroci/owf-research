@@ -1,6 +1,5 @@
 # Same-clock symmetry of information and one-way functions: an exponent law, and relativization and algebrization barriers
 
-[author]
 
 Draft of 15 December 2026, version 2.
 

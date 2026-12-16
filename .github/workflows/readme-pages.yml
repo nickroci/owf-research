@@ -17,10 +17,12 @@ jobs:
       - uses: actions/checkout@v7
         with:
           repository: nickroci/nickroci.github.io
-          ref: 941dc46728b6ecb5ec7c445176beb0c00abdcfc4
+          ref: abb0c614698b9a3c60ad86318cd00ad1d41d8589
           persist-credentials: false
       - run: python3 -m pip install -r requirements.txt
-      - run: |
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
           python3 build.py
           grep -q 'class="readme"' public/owf-research/index.html
       - uses: actions/upload-pages-artifact@v5

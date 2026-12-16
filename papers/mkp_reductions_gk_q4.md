@@ -1,7 +1,8 @@
 # Plain-K MKP reductions at constant error: SZK bounds, constructed machines, and Goldberg–Kabanets question 4
 
 
-Draft of 16 December 2026, version 2.
+Draft of 16 December 2026, version 2 (with pointers to the companion paper `mkp_constant_error_szk.md` added; no
+other change).
 
 **Status.** Draft. No external peer review and no machine checking. Each main result (Theorem A with Corollary A.1,
 Theorem B with Corollary C, Theorem D) had two independent in-house automated checks before this write-up: a *fresh
@@ -13,7 +14,8 @@ checks is journal peer review.
 
 Not every statement here has that status. The one-way-function clause of Corollary A.2 is asserted without proof in
 the literature, in a non-uniform form only, and is not reproved here. Section 8 is *unreviewed*. The conjecture in
-Section 7 is a conjecture. Section 9 gives the status of each result.
+Section 7 is a conjecture here; its SZK/poly form is proved in the companion paper `mkp_constant_error_szk.md`.
+Section 9 gives the status of each result.
 
 An outside expert should read this before any result here is claimed. Priority is unconfirmed: the literature
 searches were limited (Section 1.4). Citations marked [verify] were not confirmed at source.
@@ -58,7 +60,10 @@ most $1/t_R^{16}$, then $L$ lies in NISZK, and for SAT with failure $1/p(t_R)$ t
    completeness.
 
 The first sentence of question 4 (SAT) remains open, as do the readings for a particular standard machine and for
-hardness at every machine simultaneously, prefix-free $K$, and growing gaps.
+hardness at every machine simultaneously, prefix-free $K$, and growing gaps. (Prefix-free $K$ and the conjecture of
+Section 7, item 8 are addressed in the companion paper `mkp_constant_error_szk.md`, in this directory: for prefix-free
+$K$ it proves the coAM conclusion of the first sentence at constant error, at every optimal prefix-free machine, and
+for plain $K$ it proves that conjecture in its SZK/poly form.)
 
 ## 1. Introduction
 
@@ -122,7 +127,9 @@ universal $U$, in both conventions. All our results are for **plain** complexity
 
 - **SAT (sentence 1).** Open. Our counterexample languages are far outside NP; any proof for SAT must use a property
   of SAT beyond decidability (for example paddability or downward self-reducibility) or a property of $U$ beyond
-  optimality, or must settle for a nonuniform conclusion (Section 7).
+  optimality, or must settle for a nonuniform conclusion (Section 7). The nonuniform conjecture of Section 7, item 8
+  is proved in the companion paper `mkp_constant_error_szk.md` (its Theorem 2), giving
+  $\mathrm{NP}\subseteq\mathrm{coNP/poly}$ for SAT at constant error.
 - **A particular standard machine.** Open. If question 4 is read for one standard reference machine, our $U$ is not
   that machine. There is no agreed definition of such a machine; Allender, Friedman and Gasarch write that they "see
   little to be gained in trying to formulate a definition of a 'natural' universal Turing machine" [AFG13, §5].
@@ -133,7 +140,10 @@ universal $U$, in both conventions. All our results are for **plain** complexity
   second sentence is not settled under it.
 - **An error constant allowed to depend on $U$.** Not refuted: Theorem D refutes only a constant uniform over machines
   ($\forall\varepsilon\,\exists U$), and Corollary A.1 gives SZK below a $U$-dependent constant.
-- **Prefix-free $K$.** Open. [GK-E, footnote 9] makes GK's theorems cover it; our results are plain only.
+- **Prefix-free $K$.** Open here. [GK-E, footnote 9] makes GK's theorems cover it; our results are plain only. The
+  companion paper `mkp_constant_error_szk.md` addresses it: for prefix-free $K$ at every optimal prefix-free machine,
+  one-query constant-gap hardness of SAT gives $\mathrm{NP}\subseteq\mathrm{SZK}\subseteq\mathrm{coAM}$ (the coAM
+  conclusion of the first sentence), and no decidable language outside PSPACE has such a reduction.
 - **Growing gap.** Open whether a fixed machine admits a constant-error reduction from some $L\notin\mathrm{NISZK}$
   with gap $g(n)\to\infty$. By Theorem B the conclusion SZK holds there for every machine.
 
@@ -769,7 +779,8 @@ additive optimality of $U$.
 4. **Prefix-free $K$.** Open. The direct encoding of Theorem D seems blocked by the Kraft inequality: each YES length
    needs about $2^{S-c+1}/\varepsilon$ direct programs of length at most $S$, using Kraft mass about
    $2^{1-c}/\varepsilon$ per YES length, which diverges over infinitely many YES lengths (unreviewed sketch). If made
-   rigorous for all constructions, this would separate the plain and prefix-free forms of question 4.
+   rigorous for all constructions, this would separate the plain and prefix-free forms of question 4. (This
+   separation is proved in the companion paper `mkp_constant_error_szk.md`, Theorem 1 and Corollary 5.2.)
 5. **Growing gap.** Whether some fixed machine admits a constant-error reduction from some $L\notin\mathrm{NISZK}$ with
    gap $g(n)\to\infty$ is open. Corollary B.1 gives SZK there. Related: is the class of decidable $L$ with constant-error
    reductions at every machine with gap $\omega(1)$, which lies between the class of [GK24, Thm. 8] and SZK, closed
@@ -790,7 +801,9 @@ additive optimality of $U$.
    decidable $L\notin\mathrm{P/poly}$; the obvious attempt fails because $X$ must carry $w$, so simple NO inputs give
    compressible $X$, unless $R$ is an instance-hiding encoding with dense, flat NO outputs. For SAT, the advice consists
    of reference instances, and SAT can generate YES and NO instances of every length; hitting the right overlap class
-   uniformly is the open step.
+   uniformly is the open step. (The SZK/poly form of this conjecture is proved in the companion paper
+   `mkp_constant_error_szk.md`, Theorem 2, for promise problems with a c.e. NO set and any two-sided error below
+   $1/2$.)
 9. **Restricting the machine.** Find a property of machines, true of standard constructions and false for the machines
    of Example 5.1 and Theorem D, under which the gap in Theorem B can be driven to 0. Needs a candidate definition.
 10. **A fixed-machine version of [AHT-E, Thm. 36].** For thresholds $|x|/2$ the program length names the query length
@@ -844,7 +857,7 @@ Each item here was seen by at most one check, or by none, and has not been indep
 | Observation 5.2 | checked against ABK's proof in the paper-level fresh check (one check) |
 | Proposition F | short consequence of Theorem D; formulated in the adversarial checks of Theorems B and D; boundary case and quantifiers repaired after the paper-level checks |
 | Margins remark in Section 4.2; space-hierarchy remark in Section 5.2 | unreviewed |
-| Section 7 | open problems; item 8 is a conjecture with an unreviewed sketch |
+| Section 7 | open problems; item 8 is a conjecture with an unreviewed sketch (its SZK/poly form is proved in the companion paper `mkp_constant_error_szk.md`) |
 | Section 8 | unreviewed |
 
 **Changes in version 2.** Proposition F: $0\le\varepsilon_1<1$, proof with $\varepsilon=\min(\varepsilon_2,1/2)$,

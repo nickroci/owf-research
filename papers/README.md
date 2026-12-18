@@ -1,6 +1,6 @@
 # Research notes
 
-These notes cover extremal set theory, query complexity, barriers in meta-complexity and circuit complexity, and classical privacy amplification.
+These notes cover average-case complexity, extremal set theory, query complexity, barriers in meta-complexity and circuit complexity, and classical privacy amplification.
 They are separate from the Lean development in this repository. **Nothing here is
 machine-checked, and nothing here has been peer reviewed.** Each paper has been checked by automated review only, and
 each states its own review status and scope limits. A read by an outside expert is needed before
@@ -10,6 +10,7 @@ a route to one-way functions, to circuit lower bounds or to P ≠ NP.
 
 | paper | summary | status |
 |---|---|---|
+| [Amplifying inverse-polynomial success for errorless NP circuits](threshold_amplification.md) | If every NP language has polynomial-size errorless circuits answering on an inverse-polynomial fraction of uniform inputs, then for each fixed positive integer c they can answer on all but an n⁻ᶜ fraction. One fixed language suffices for a one-sided version. The circuits are nonuniform and the guarantee is eventual. | Draft. Automated review only. Priority unverified. |
 | [A counterexample to Galliano and Kang’s conjecture on components in the Boolean lattice](galliano_kang_components.md) | Seven triples give 823,543 sets against a conjectured maximum of 786,432. We also determine the order of magnitude of the largest family under a vertex or edge limit per component. | Draft. Automated review only. Priority unverified. |
 | [The logarithmic term in classical privacy amplification](privacy_amplification_tv.md) | At fixed total variation error, the proposed expansion for a finite classical source has bounded remainder with the actual reference marginal. For positive dispersion, optimizing the marginal gains half a logarithm precisely when each conditional source is uniform on its support. | Draft. Automated review only. Priority unverified. |
 | [One-way functions and NEXP ⊆ P/poly in algebrizing worlds](owf_nexp_algebrization.md) | Oracle constructions at which a uniformly secure one-way function exists and NEXP ⊆ P/poly, in the Impagliazzo–Kabanets–Kolokolova, Aaronson–Wigderson, affine and plain relativization frames; so, for stated ranges of security, "a uniform one-way function exists ⇒ NEXP ⊄ P/poly" is not provable from arithmetic checkability, has no relativizing or affinely relativizing proof, and fails at an Aaronson–Wigderson pair. | Main paper. Draft; automated review only, not peer reviewed. Several theorems are conditional on lemmas of the paper, and one claim is contested between reviews; see its Section 11. |

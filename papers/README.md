@@ -1,8 +1,8 @@
 # Research notes
 
 These notes cover average-case complexity, extremal set theory, query complexity, barriers in meta-complexity and circuit complexity, and classical privacy amplification.
-They are separate from the Lean development in this repository. **Nothing here is
-machine-checked, and nothing here has been peer reviewed.** Each paper has been checked by automated review only, and
+They are paper proofs, separate from the [Lean development](../README.md) in this repository, which is
+machine-checked. **None of these papers is machine-checked, and none has been peer reviewed.** Each paper has been checked by automated review only, and
 each states its own review status and scope limits. A read by an outside expert is needed before
 any result is claimed. The notes include proposed counterexamples to two conjectures on Boolean cube
 colourings, a query lower bound for PromiseFind1 and an unprovability result conditional on one-way functions. None is

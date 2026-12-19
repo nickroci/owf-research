@@ -1,6 +1,6 @@
 # Research notes
 
-These notes cover average-case complexity, extremal set theory, query complexity, barriers in meta-complexity and circuit complexity, and classical privacy amplification.
+These notes cover learning theory, average-case complexity, extremal set theory, query complexity, barriers in meta-complexity and circuit complexity, and classical privacy amplification.
 They are paper proofs, separate from the [Lean development](../README.md) in this repository, which is
 machine-checked. **None of these papers is machine-checked, and none has been peer reviewed.** Each paper has been checked by automated review only, and
 each states its own review status and scope limits. A read by an outside expert is needed before
@@ -10,6 +10,7 @@ a route to one-way functions, to circuit lower bounds or to P ≠ NP.
 
 | paper | summary | status |
 |---|---|---|
+| [Agnostic query learning of halfspaces and ordered branching programs](agnostic_halfspaces.md) | With membership queries to a fixed Boolean target under uniform inputs, the proposed improper learner competes with the best halfspace in time polynomial in dimension and inverse accuracy. It also handles ordered branching programs in a supplied order. | Draft with two automated reviews of the argument and two of the manuscript. No external peer review or formal verification. Priority unverified. |
 | [Short certificates for choosing a one on the dense Boolean cube](gips_dense_certificates.md) | Combined counterexamples to GIPS Conjectures 16 and 17. At fixed positive density the certificate bound is O(m<sup>3/4</sup> log<sup>1/4</sup> m), ruling out linear block sensitivity. For typical tables in this construction, single-bit sensitivity matches that order at half weight. The linear query lower bound for FIND1 remains open. | Draft. Two independent automated reviews. Priority unverified. |
 | [Amplifying inverse-polynomial success for errorless NP circuits](threshold_amplification.md) | If every NP language has polynomial-size errorless circuits answering on an inverse-polynomial fraction of uniform inputs, then for each fixed positive integer c they can answer on all but an n⁻ᶜ fraction. One fixed language suffices for a one-sided version. The circuits are nonuniform and the guarantee is eventual. | Draft. Automated review only. Priority unverified. |
 | [A counterexample to Galliano and Kang’s conjecture on components in the Boolean lattice](galliano_kang_components.md) | Seven triples give 823,543 sets against a conjectured maximum of 786,432. We also determine the order of magnitude of the largest family under a vertex or edge limit per component. | Draft. Automated review only. Priority unverified. |
